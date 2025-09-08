@@ -1,0 +1,12 @@
+{
+   ncurses-internal-leaks-1
+   Memcheck:Leak
+   match-leak-kinds: possible
+   ...
+   fun:newterm_sp
+   fun:newterm
+   fun:initscr
+   ...
+}
+
+

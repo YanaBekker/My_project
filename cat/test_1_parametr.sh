@@ -1,0 +1,24 @@
+#!/bin/bash
+SUCCESS_COUNT=0
+FAIL_COUNT=0
+DIFF_RES=""
+TEST_FILE="test_text.txt"
+MY_CAT_FILE="res.txt"
+CAT_FILE="ex.txt"
+for parametrs in -b -e -n -s -t -v -E -T --number-nonblank --number --squeeze-blank
+do
+          test="$parametrs $TEST_FILE $TEST_FILE $TEST_FILE $TEST_FILE $TEST_FILE $TEST_FILE"
+          echo "$test"
+          ./s21_cat $test > $MY_CAT_FILE
+          cat $test > $CAT_FILE
+          DIFF_RES="$(diff -s $MY_CAT_FILE $CAT_FILE)"
+          if [ "$DIFF_RES" == "Files $MY_CAT_FILE and $CAT_FILE are identical" ]
+            then
+              (( SUCCESS_COUNT++ ))
+            else
+              (( FAIL_COUNT++ ))
+          fi
+          rm $MY_CAT_FILE $CAT_FILE
+done
+echo "УСПЕШНО: $SUCCESS_COUNT"
+echo "ОШИБКИ: $FAIL_COUNT"
