@@ -4,7 +4,7 @@
 - Далее в программе VirtualBox я установила Ubuntu
 - Результат работы команды `cat /etc/issue` можно увидеть на Рис. 1
 
-| ![Команда cat /etc/issue](./src/images/part1.png) |
+| ![Команда cat /etc/issue](/images/part1.png) |
 |:--:|
 | *Рисунок 1:  Вывод команды cat /etc/issue* |
 
